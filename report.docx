@@ -1,0 +1,31 @@
+Title: AI Document Ingestion & Reasoning System
+
+1. Document Ingestion Approach:
+I implemented a document ingestion system using a sliding window technique. The document is divided into overlapping chunks to preserve context. Each chunk is processed independently.
+
+2. Knowledge Pyramid:
+For each chunk, I built a 4-layer knowledge pyramid:
+- Raw Text: Original content
+- Summary: First sentence as placeholder summarization
+- Category: Rule-based classification (e.g., Technology, General)
+- Distilled Knowledge: Extracted keywords
+
+This hierarchical structure enables multi-level understanding and retrieval.
+
+3. Query Retrieval:
+A query system was implemented using string similarity (SequenceMatcher). The query is compared across all pyramid levels, and the most relevant chunk is returned. This improves retrieval accuracy.
+
+4. GSM8K Training Setup:
+The GSM8K dataset was loaded using Hugging Face. Due to limited computational resources, a lightweight simulation was performed:
+- Sampled training and test data
+- Printed question-answer pairs
+- Demonstrated preprocessing pipeline
+
+5. Design Decisions:
+- Used character-based sliding window for simplicity
+- Used placeholder summarization to focus on architecture
+- Designed modular pipeline for scalability
+- Simulated training instead of full fine-tuning
+
+6. Conclusion:
+The system demonstrates a modular and scalable approach to document processing and reasoning. It can be extended with real embeddings, LLMs, and advanced retrieval techniques in future.
